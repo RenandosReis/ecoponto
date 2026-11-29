@@ -132,43 +132,41 @@ header .menu-links a:hover {
 /* ESTRUTURA DA TELA DO MAPA */
 /* Abre um bloco de estilos para o elemento ou regra selecionada. */
 .container-mapa {
-    /* Define uma propriedade visual para os elementos selecionados. */
-    display: flex;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    gap: 20px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    padding: 30px 50px;
-    height: calc(100vh - 150px); /* Ajusta a altura na tela */
-/* Fecha o bloco atual de estilos CSS. */
+    display: grid;
+    grid-template-columns: 350px minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "busca mapa" "lista mapa";
+    column-gap: 20px;
+    min-height: calc(100vh - 118px);
+    padding: 28px 5vw 40px;
+    background: #fff;
 }
 
-/* Painel da Lista de Ecopontos */
-/* Abre um bloco de estilos para o elemento ou regra selecionada. */
+.busca-ecopontos,
 .lista-ecopontos {
-    /* Define uma propriedade visual para os elementos selecionados. */
-    background-color: rgba(0, 0, 0, 0.75);
-    /* Define uma propriedade visual para os elementos selecionados. */
-    padding: 25px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    border-radius: 12px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    width: 350px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    box-sizing: border-box;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    flex: 0 0 350px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    overflow-y: auto;
-/* Fecha o bloco atual de estilos CSS. */
+    min-width: 0;
+    background: #fff;
+    color: #252c26;
+    border: 1px solid #dde5df;
 }
 
-/* Abre um bloco de estilos para o elemento ou regra selecionada. */
-.lista-ecopontos h2 {
-    /* Define uma propriedade visual para os elementos selecionados. */
+.busca-ecopontos {
+    grid-area: busca;
+    padding: 25px 25px 0;
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+}
+
+.lista-ecopontos {
+    grid-area: lista;
+    padding: 0 25px 25px;
+    border-top: 0;
+    border-radius: 0 0 12px 12px;
+}
+
+.busca-ecopontos h1 {
     margin-top: 0;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    color: #a2d2a9;
-/* Fecha o bloco atual de estilos CSS. */
+    color: #17683d;
 }
 
 /* Abre um bloco de estilos para o elemento ou regra selecionada. */
@@ -314,7 +312,7 @@ header .menu-links a:hover {
     /* Define uma propriedade visual para os elementos selecionados. */
     padding: 0;
     /* Define uma propriedade visual para os elementos selecionados. */
-    margin-top: 20px;
+    margin-top: 0;
 /* Fecha o bloco atual de estilos CSS. */
 }
 
@@ -333,8 +331,13 @@ header .menu-links a:hover {
 /* Fecha o bloco atual de estilos CSS. */
 }
 
-/* Área reservada para o Google Maps */
-/* Abre um bloco de estilos para o elemento ou regra selecionada. */
+.mapa-painel {
+    grid-area: mapa;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
 #mapa {
     /* Define uma propriedade visual para os elementos selecionados. */
     flex: 1;
@@ -344,57 +347,91 @@ header .menu-links a:hover {
     min-height: 500px;
     /* Define uma propriedade visual para os elementos selecionados. */
     overflow: hidden;
+    overscroll-behavior: contain;
     /* Define uma propriedade visual para os elementos selecionados. */
     background-color: #2b2b2b;
     /* Define uma propriedade visual para os elementos selecionados. */
     border-radius: 12px;
     /* Define uma propriedade visual para os elementos selecionados. */
     border: 2px solid rgba(255, 255, 255, 0.2);
+    z-index: 0;
 /* Fecha o bloco atual de estilos CSS. */
 }
 
-/* Abre um bloco de estilos para o elemento ou regra selecionada. */
-.lista-ecopontos li {
-    /* Define uma propriedade visual para os elementos selecionados. */
-    cursor: pointer;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    transition: transform 0.2s ease, background 0.2s ease;
-/* Fecha o bloco atual de estilos CSS. */
+.busca-mapa[hidden] {
+    display: none;
 }
 
-/* Abre um bloco de estilos para o elemento ou regra selecionada. */
-.lista-ecopontos li:hover {
-    /* Define uma propriedade visual para os elementos selecionados. */
-    background: rgba(162, 210, 169, 0.2);
-    /* Define uma propriedade visual para os elementos selecionados. */
-    transform: translateX(4px);
-/* Fecha o bloco atual de estilos CSS. */
+.ultima-busca {
+    margin-bottom: 18px;
+    padding: 12px;
+    border: 1px solid #d6e6da;
+    border-radius: 8px;
+    background: #f1f7f2;
+    font-size: 14px;
+    line-height: 1.45;
 }
 
-/* Abre um bloco de estilos para o elemento ou regra selecionada. */
-.mapa-vazio {
-    /* Define uma propriedade visual para os elementos selecionados. */
-    display: flex;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    align-items: center;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    justify-content: center;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    height: 100%;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    min-height: 500px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    text-align: center;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    padding: 30px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    color: #dfece0;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    font-weight: bold;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    background: rgba(0, 0, 0, 0.4);
-/* Fecha o bloco atual de estilos CSS. */
+.ultima-busca h2 {
+    margin: 0 0 6px;
+    color: #17683d;
+    font-size: 15px;
 }
+
+.ultima-busca p {
+    margin: 0;
+}
+
+.ultima-busca a:not([hidden]) {
+    display: inline-block;
+    margin-top: 6px;
+    color: #17683d;
+    font-weight: 700;
+}
+
+.ultima-busca a:focus-visible {
+    outline: 2px solid #17683d;
+    outline-offset: 3px;
+}
+
+.lista-ecopontos li a {
+    display: inline-block;
+    color: #17683d;
+    font-weight: 700;
+}
+
+.endereco-ecoponto,
+.distancia-ecoponto:not([hidden]) {
+    display: block;
+    margin-top: 4px;
+}
+
+.distancia-ecoponto {
+    color: #315e42;
+    font-weight: 600;
+}
+
+.fonte-ecopontos {
+    margin-bottom: 0;
+    font-size: 13px;
+}
+
+.fonte-ecopontos a {
+    color: #17683d;
+}
+
+.aviso-mapa {
+    margin: 0 0 8px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #f6efd9;
+    color: #483715;
+}
+
+#mapa .leaflet-marker-icon {
+    filter: hue-rotate(-66deg);
+}
+
 /* ESTRUTURA DO BLOG */
 /* Abre um bloco de estilos para o elemento ou regra selecionada. */
 .container-blog {
@@ -1523,26 +1560,27 @@ header .menu-links a:hover {
 
     /* Abre um bloco de estilos para o elemento ou regra selecionada. */
     .container-mapa {
-        /* Define uma propriedade visual para os elementos selecionados. */
-        height: auto;
-        /* Define uma propriedade visual para os elementos selecionados. */
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas: "busca" "mapa" "lista";
+        gap: 16px;
         min-height: 0;
-        /* Define uma propriedade visual para os elementos selecionados. */
-        flex-direction: column;
-        /* Define uma propriedade visual para os elementos selecionados. */
         padding: 20px 16px;
-    /* Fecha o bloco atual de estilos CSS. */
     }
 
-    /* Abre um bloco de estilos para o elemento ou regra selecionada. */
+    .busca-ecopontos,
     .lista-ecopontos {
-        /* Define uma propriedade visual para os elementos selecionados. */
-        width: 100%;
-        /* Define uma propriedade visual para os elementos selecionados. */
-        max-height: 55vh;
-        /* Define uma propriedade visual para os elementos selecionados. */
-        flex-basis: auto;
-    /* Fecha o bloco atual de estilos CSS. */
+        padding: 20px;
+        border: 1px solid #dde5df;
+        border-radius: 12px;
+    }
+
+    .busca-mapa {
+        margin-bottom: 0;
+    }
+
+    .ultima-busca {
+        margin: 12px 0 0;
     }
 
     /* Abre um bloco de estilos para o elemento ou regra selecionada. */
@@ -1746,19 +1784,13 @@ header .menu-links a:hover, header .menu-links a[aria-current="page"] { color: #
     background: linear-gradient(90deg, rgba(19,48,27,.82), rgba(19,48,27,.58)), url('folhas.jpg') center/cover;
 }
 /* Define uma propriedade visual para os elementos selecionados. */
-.container-mapa { height: calc(100vh - 118px); padding: 28px 5vw 40px; background: #fff; }
-/* Define uma propriedade visual para os elementos selecionados. */
-.lista-ecopontos { background: white; color: #252c26; border: 1px solid #dde5df; box-shadow: 0 12px 32px rgba(35,55,39,.10); }
-/* Define uma propriedade visual para os elementos selecionados. */
-.lista-ecopontos h2 { color: #17683d; }
-/* Define uma propriedade visual para os elementos selecionados. */
 .status-busca-mapa { color: #687168; }
 /* Define uma propriedade visual para os elementos selecionados. */
 .limpar-busca-mapa { border-color: #17683d; color: #17683d; }
 /* Define uma propriedade visual para os elementos selecionados. */
 .lista-ecopontos li { background: #f2f5f2; color: #2c332d; border: 1px solid transparent; }
 /* Define uma propriedade visual para os elementos selecionados. */
-.lista-ecopontos li:hover { background: #e8f2e9; border-color: #b9d2be; }
+.lista-ecopontos li:hover, .lista-ecopontos li:focus-within { background: #e8f2e9; border-color: #b9d2be; }
 /* Define uma propriedade visual para os elementos selecionados. */
 #mapa { border: 1px solid #dce5de; background: #edf1ed; }
 
@@ -1947,8 +1979,6 @@ header .menu-links a:hover, header .menu-links a[aria-current="page"] { color: #
     .hero-card { padding: 24px 20px; }
     /* Define uma propriedade visual para os elementos selecionados. */
     .projeto-conteudo { padding: 28px 20px; }
-    /* Define uma propriedade visual para os elementos selecionados. */
-    .container-mapa { height: auto; }
     /* Define uma propriedade visual para os elementos selecionados. */
     .container-form { margin: 24px 16px; }
 /* Fecha o bloco atual de estilos CSS. */

@@ -1,0 +1,549 @@
+.pagina-mapa {
+    --mapa-verde-escuro: #17683d;
+    --mapa-verde: #17683d;
+    --mapa-fundo: #fff;
+    --mapa-texto: #252c26;
+    --mapa-texto-secundario: #4d5e52;
+    --mapa-borda: #dde5df;
+    background: var(--mapa-fundo);
+    color: var(--mapa-texto);
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.pagina-mapa .container-mapa {
+    max-width: 1280px;
+    min-height: 0;
+    margin: 0 auto;
+    padding: 24px 0 40px;
+    width: min(92%, 1280px);
+    background: transparent;
+    grid-template-columns: minmax(280px, 352px) minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "intro intro" "busca mapa" "lista mapa";
+    gap: 16px 20px;
+    align-items: start;
+}
+
+.mapa-intro {
+    grid-area: intro;
+    box-sizing: border-box;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    min-height: 152px;
+    padding: 25px clamp(20px, 4vw, 42px);
+    overflow: hidden;
+    border: 1px solid #d6e4d7;
+    border-radius: 20px;
+    background: linear-gradient(103deg, #f2f5f2 45%, #edf4ee 100%);
+}
+
+.mapa-intro-texto {
+    z-index: 1;
+    animation: mapa-entrada .44s ease-out both;
+}
+
+.mapa-intro h1 {
+    margin: 0;
+    color: var(--mapa-verde-escuro);
+    font-size: clamp(32px, 4.2vw, 54px);
+    line-height: 1.04;
+    letter-spacing: -.045em;
+}
+
+.mapa-intro h1 span {
+    color: var(--mapa-verde);
+}
+
+.mapa-intro p {
+    margin: 12px 0 0;
+    color: var(--mapa-texto-secundario);
+    font-size: clamp(14px, 1.5vw, 17px);
+    line-height: 1.4;
+}
+
+.mapa-intro-arte {
+    position: absolute;
+    inset: 0 12px 0 auto;
+    width: min(36%, 370px);
+    color: #76a886;
+    pointer-events: none;
+}
+
+.mapa-intro-arte svg {
+    width: 100%;
+    height: 100%;
+    stroke: currentColor;
+    stroke-width: 1.4px;
+}
+
+.mapa-intro-arte .mapa-intro-rota {
+    stroke: #227044;
+    stroke-width: 2.5px;
+    stroke-linecap: round;
+    stroke-dasharray: 3 7;
+    animation: mapa-rota 1.65s ease-out both;
+}
+
+.mapa-intro-arte circle {
+    fill: #3c8254;
+    stroke: #eff7e9;
+    stroke-width: 1.8px;
+}
+
+.mapa-intro-arte i {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #5d9f6b;
+    opacity: .55;
+    animation: mapa-ponto-flutua 4s ease-in-out infinite;
+    animation-delay: var(--atraso);
+}
+
+.mapa-intro-arte i:nth-of-type(1) { --x: 15%; --y: 23%; --atraso: .1s; }
+.mapa-intro-arte i:nth-of-type(2) { --x: 37%; --y: 60%; --atraso: .35s; }
+.mapa-intro-arte i:nth-of-type(3) { --x: 68%; --y: 37%; --atraso: .8s; }
+.mapa-intro-arte i:nth-of-type(4) { --x: 86%; --y: 78%; --atraso: .6s; }
+
+.mapa-icone {
+    flex: 0 0 auto;
+    display: block;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.pagina-mapa .busca-ecopontos,
+.pagina-mapa .lista-ecopontos,
+.pagina-mapa .mapa-painel {
+    border: 1px solid var(--mapa-borda);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px #15362309;
+}
+
+.pagina-mapa .busca-ecopontos,
+.pagina-mapa .lista-ecopontos {
+    padding: 17px;
+}
+
+.pagina-mapa .busca-ecopontos:has(> form[hidden] + section[hidden]) {
+    display: none;
+}
+
+.pagina-mapa .busca-mapa {
+    gap: 8px;
+    margin: 0;
+}
+
+.pagina-mapa .busca-mapa label {
+    color: var(--mapa-verde-escuro);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.pagina-mapa .campo-busca-mapa {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px;
+}
+
+.campo-busca-entrada {
+    position: relative;
+    min-width: 0;
+}
+
+.campo-busca-entrada .mapa-icone {
+    position: absolute;
+    top: 50%;
+    left: 11px;
+    color: var(--mapa-texto-secundario);
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.pagina-mapa .campo-busca-mapa input {
+    width: 100%;
+    min-height: 44px;
+    padding-left: 36px;
+    border-color: #c6d4c8;
+    background: #fafcf8;
+}
+
+.pagina-mapa .campo-busca-mapa button {
+    min-height: 44px;
+    padding-inline: 13px;
+    background: var(--mapa-verde);
+    transition: background-color .16s ease;
+}
+
+.pagina-mapa .campo-busca-mapa button:hover { background: #125530; }
+.pagina-mapa .campo-busca-mapa button:disabled { background: #536f5d; cursor: wait; }
+
+.pagina-mapa .status-busca-mapa {
+    min-height: 0;
+    color: var(--mapa-texto-secundario);
+}
+
+.pagina-mapa .status-busca-mapa:empty { display: none; }
+
+.pagina-mapa .limpar-busca-mapa {
+    justify-self: start;
+    min-height: 28px;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    color: var(--mapa-verde);
+    font-size: 13px;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pagina-mapa .ultima-busca {
+    margin: 7px 0 0;
+    padding: 11px 12px;
+    border-color: #d5e6d5;
+    background: #ebf4e8;
+}
+
+.pagina-mapa .ultima-busca h2 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 5px;
+    font-size: 13px;
+}
+
+.ultima-busca h2 .mapa-icone { width: 16px; height: 16px; }
+.ultima-busca p:first-child { font-weight: 650; }
+#ultima-busca-endereco { color: var(--mapa-texto-secundario); font-size: 13px; }
+
+.lista-ecopontos-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px 10px;
+    margin: 0 0 12px;
+}
+
+.pagina-mapa .lista-ecopontos h2 {
+    margin: 0;
+    color: var(--mapa-verde-escuro);
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+.total-ecopontos {
+    color: var(--mapa-texto-secundario);
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.aviso-catalogo,
+.instrucao-lista-ecopontos {
+    margin: 0 0 10px;
+    color: var(--mapa-texto-secundario);
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.pagina-mapa .lista-ecopontos ul {
+    display: grid;
+    gap: 7px;
+    max-height: 16rem;
+    margin: 0 -3px;
+    padding: 3px 5px 3px 3px;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #6f987a #edf3ed;
+}
+
+.pagina-mapa .lista-ecopontos ul:empty {
+    display: none;
+}
+
+.pagina-mapa .lista-ecopontos ul:focus-visible {
+    outline: 2px solid var(--mapa-verde);
+    outline-offset: 2px;
+    border-radius: 8px;
+}
+
+.pagina-mapa .lista-ecopontos li {
+    position: relative;
+    margin: 0;
+    padding: 9px 25px 9px 35px;
+    border: 1px solid #e0e9df;
+    border-radius: 10px;
+    background: #fbfcfa;
+    color: var(--mapa-texto);
+    transition: background-color .18s, border-color .18s;
+}
+
+.pagina-mapa .lista-ecopontos li:has(a:hover),
+.pagina-mapa .lista-ecopontos li:focus-within,
+.pagina-mapa .lista-ecopontos li.ponto-ativo {
+    border-color: #93bc9a;
+    background: #ebf5e9;
+}
+
+.pagina-mapa .lista-ecopontos li::before {
+    position: absolute;
+    top: 12px;
+    left: 13px;
+    width: 11px;
+    height: 11px;
+    border: 2px solid var(--mapa-verde);
+    border-radius: 55% 55% 55% 0;
+    transform: rotate(-45deg);
+    content: "";
+    pointer-events: none;
+}
+
+.pagina-mapa .lista-ecopontos li a {
+    display: block;
+    text-decoration: none;
+}
+
+.pagina-mapa .lista-ecopontos li a:hover { text-decoration: underline; }
+
+.pagina-mapa .lista-ecopontos li a::after {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 5px;
+    height: 5px;
+    border-top: 1.5px solid currentColor;
+    border-right: 1.5px solid currentColor;
+    transform: rotate(45deg);
+    content: "";
+}
+
+.pagina-mapa .endereco-ecoponto {
+    margin-top: 2px;
+    color: var(--mapa-texto-secundario);
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.pagina-mapa .distancia-ecoponto {
+    font-size: 13px;
+}
+
+.pagina-mapa .fonte-ecopontos { margin: 12px 0 0; }
+
+.pagina-mapa .mapa-painel {
+    position: sticky;
+    top: 12px;
+    align-self: start;
+    padding: 11px;
+    animation: mapa-entrada .48s .05s ease-out both;
+}
+
+.mapa-barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 0 3px 9px;
+}
+
+.mapa-barra h2 {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    color: var(--mapa-verde-escuro);
+    font-size: 16px;
+}
+
+#mapa-ver-todos {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 35px;
+    padding: 5px 10px;
+    border: 1px solid #cddfce;
+    border-radius: 8px;
+    background: #f5f9f3;
+    color: var(--mapa-verde-escuro);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.35;
+    cursor: pointer;
+}
+
+#mapa-ver-todos[hidden], .mapa-legenda[hidden] { display: none; }
+#mapa-ver-todos:hover { background: #e8f3e7; }
+
+.pagina-mapa #mapa {
+    flex: none;
+    height: clamp(490px, 63vh, 680px);
+    min-height: 0;
+    border-color: #e1e9dc;
+    border-radius: 10px;
+    background: #edf2e9;
+}
+
+.pagina-mapa #mapa .leaflet-marker-icon { filter: none; }
+
+#mapa .leaflet-control-zoom {
+    border: 1px solid #ceddcf;
+    border-radius: 9px;
+    box-shadow: 0 3px 12px #15362326;
+}
+
+#mapa .leaflet-control-zoom a {
+    width: 34px;
+    height: 34px;
+    color: var(--mapa-verde-escuro);
+    line-height: 34px;
+}
+
+#mapa .leaflet-control-zoom a:first-child { border-radius: 8px 8px 0 0; }
+#mapa .leaflet-control-zoom a:last-child { border-radius: 0 0 8px 8px; }
+#mapa .leaflet-control-zoom a.leaflet-disabled { color: #777; }
+
+#mapa .leaflet-popup-content {
+    margin: 14px 25px 14px 14px;
+    color: var(--mapa-texto);
+    font-family: "Segoe UI", system-ui, sans-serif;
+    font-size: 13px;
+}
+
+#mapa .leaflet-popup-content strong { display: block; color: var(--mapa-verde-escuro); font-size: 15px; }
+#mapa .leaflet-popup-content a { display: inline-block; margin-top: 6px; color: var(--mapa-verde); font-weight: 650; }
+
+.mapa-legenda {
+    display: flex;
+    gap: 8px 15px;
+    flex-wrap: wrap;
+    padding: 9px 3px 1px;
+    color: var(--mapa-texto-secundario);
+    font-size: 12px;
+}
+
+.mapa-legenda span:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }
+
+.mapa-legenda span::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mapa-verde);
+    content: "";
+}
+
+.mapa-legenda .mapa-legenda-endereco::before { background: #1659be; }
+
+.mapa-pin-corpo {
+    display: grid;
+    position: relative;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid #fff;
+    border-radius: 50% 50% 50% 8px;
+    background: var(--mapa-verde);
+    color: #fff;
+    box-shadow: -2px 3px 10px #122c2350;
+    transform: rotate(-45deg);
+    transition: scale .18s ease, background-color .18s ease;
+}
+
+.mapa-pin-corpo .mapa-icone { width: 16px; height: 16px; transform: rotate(45deg); }
+
+.mapa-pin:hover .mapa-pin-corpo,
+.mapa-pin:focus-visible .mapa-pin-corpo,
+.mapa-pin.ponto-ativo .mapa-pin-corpo {
+    background: var(--mapa-verde-escuro);
+    scale: 1.13;
+}
+
+.pagina-mapa :is(a, button, input, .mapa-pin):focus-visible {
+    outline: 2px solid #197346;
+    outline-offset: 3px;
+}
+
+.pagina-mapa header a:focus-visible { outline-color: #d8f2c8; }
+
+.mapa-particulas {
+    position: absolute;
+    z-index: 410;
+    color: #298450;
+    pointer-events: none;
+}
+
+.mapa-particulas-endereco { color: #1659be; }
+
+.mapa-particulas span {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border: 1px solid #fff;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0;
+    animation: mapa-projecao .64s ease-out both;
+}
+
+.mapa-particulas span:nth-child(1) { --dx: -33px; --dy: -15px; }
+.mapa-particulas span:nth-child(2) { --dx: -20px; --dy: -37px; }
+.mapa-particulas span:nth-child(3) { --dx: 4px; --dy: -45px; }
+.mapa-particulas span:nth-child(4) { --dx: 29px; --dy: -35px; }
+.mapa-particulas span:nth-child(5) { --dx: 40px; --dy: -10px; }
+.mapa-particulas span:nth-child(6) { --dx: 26px; --dy: 13px; }
+
+@keyframes mapa-entrada {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mapa-rota {
+    from { opacity: 0; stroke-dashoffset: 22; }
+    to { opacity: 1; stroke-dashoffset: 0; }
+}
+
+@keyframes mapa-ponto-flutua {
+    50% { opacity: .95; transform: translateY(-5px); }
+}
+
+@keyframes mapa-projecao {
+    from { opacity: 1; transform: translate(-50%, -50%) scale(.65); }
+    to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.25); }
+}
+
+@media (max-width: 800px) {
+    .pagina-mapa .container-mapa {
+        width: min(94%, 650px);
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto;
+        grid-template-areas: "intro" "busca" "mapa" "lista";
+        padding: 15px 0 28px;
+        gap: 12px;
+    }
+
+    .mapa-intro { min-height: 0; padding: 20px; }
+    .mapa-intro-arte { opacity: .35; }
+    .pagina-mapa .mapa-painel { position: static; }
+    .pagina-mapa #mapa { height: clamp(340px, 53vh, 470px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pagina-mapa *, .pagina-mapa *::before, .pagina-mapa *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

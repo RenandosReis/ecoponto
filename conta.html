@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; base-uri 'self'; form-action 'none'; object-src 'none'">
+    <title>Acesso administrativo | EcoPonto</title>
+    <link rel="stylesheet" href="admin.css">
+    <script src="vendor/supabase/supabase-2.119.2.js" defer></script>
+    <script src="auth-ecoponto.js" defer></script>
+    <script src="conta.js" defer></script>
+</head>
+<body>
+    <header class="admin-topo">
+        <div class="admin-topo-conteudo">
+            <a class="admin-marca" href="index.html" aria-label="EcoPonto, página inicial">
+                <img src="ecoponto.png" alt="EcoPonto">
+            </a>
+            <a href="index.html">Voltar ao site</a>
+        </div>
+    </header>
+    <main>
+        <section class="admin-acesso" aria-labelledby="titulo-conta">
+            <div class="admin-acesso-intro">
+                <h1 id="titulo-conta">Acesso administrativo</h1>
+                <p>Área reservada à equipe do EcoPonto.</p>
+            </div>
+            <div class="admin-acesso-formulario">
+                <h2>Entrar</h2>
+                <form id="form-conta" method="post" aria-busy="true">
+                    <fieldset id="campos-conta" disabled>
+                        <label for="conta-email">E-mail</label>
+                        <input id="conta-email" name="email" type="email" autocomplete="username" required>
+                        <label for="conta-senha">Senha</label>
+                        <input id="conta-senha" name="password" type="password" autocomplete="current-password" required>
+                        <button class="botao-entrar" type="submit">Entrar</button>
+                    </fieldset>
+                </form>
+                <p id="conta-estado" class="admin-estado" role="status"></p>
+                <p id="conta-erro" class="admin-erro" role="alert"></p>
+                <noscript><p>Ative o JavaScript para entrar no painel.</p></noscript>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

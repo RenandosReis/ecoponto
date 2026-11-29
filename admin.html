@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https:; img-src 'self' https: data:; base-uri 'self'; form-action 'none'; object-src 'none'">
+    <title>Painel administrativo | EcoPonto</title>
+    <link rel="stylesheet" href="admin.css">
+    <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+    <script src="vendor/supabase/supabase-2.119.2.js" defer></script>
+    <script src="auth-ecoponto.js" defer></script>
+    <script src="acesso-admin.js" defer></script>
+    <script src="vendor/leaflet/leaflet.js" defer></script>
+    <script src="admin-dados.js" defer></script>
+    <script src="admin.js" defer></script>
+</head>
+<body>
+    <header class="admin-topo">
+        <div class="admin-topo-conteudo">
+            <div class="admin-marca">
+                <img src="ecoponto.png" alt="EcoPonto">
+            </div>
+            <a id="admin-voltar" href="conta.html">Ir para o login</a>
+            <div id="admin-conta" class="admin-conta" hidden>
+                <div>
+                    <strong id="admin-nome"></strong>
+                    <span id="admin-papel"></span>
+                </div>
+                <button id="admin-sair" class="botao-sair" type="button">Sair</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="admin-aviso-painel" id="admin-aviso-painel">
+            <p id="admin-estado" class="admin-estado" role="status"></p>
+            <p id="admin-erro" class="admin-erro" role="alert"></p>
+            <noscript><p>Ative o JavaScript para usar o painel.</p></noscript>
+        </div>
+
+        <div id="admin-painel" class="admin-painel" hidden>
+            <aside class="admin-lateral">
+                <nav aria-label="Seções do painel" id="admin-menu"></nav>
+            </aside>
+            <section aria-labelledby="admin-secao-titulo" class="admin-conteudo">
+                <h1 id="admin-secao-titulo" tabindex="-1">Visão geral</h1>
+                <div id="admin-secao-conteudo"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

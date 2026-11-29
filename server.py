@@ -21,6 +21,7 @@ load_dotenv()
 
 SUPABASE_URL = os.getenv("SUPABASE_URL")
 SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+SUPABASE_PUBLISHABLE_KEY = os.getenv("SUPABASE_PUBLISHABLE_KEY", "").strip()
 
 EMAIL_REMETENTE = os.getenv("EMAIL_REMETENTE")
 EMAIL_DESTINO = os.getenv("EMAIL_DESTINO")
@@ -43,8 +44,47 @@ data_lock = threading.Lock()
 # Define uma classe responsável por uma parte do servidor.
 class EcoMovimentoHandler(SimpleHTTPRequestHandler):
 
+    def send_head(self):
+        try:
+            base = Path(self.directory).resolve()
+            arquivo = Path(self.translate_path(self.path)).resolve().relative_to(base)
+        except (OSError, ValueError):
+            self.send_error(404)
+            return None
+        if any(parte.startswith(".") for parte in arquivo.parts):
+            self.send_error(404)
+            return None
+        return super().send_head()
+
     def do_GET(self):
         url = urlparse(self.path)
+
+        if url.path == "/api/config-admin":
+            if not SUPABASE_PUBLISHABLE_KEY:
+                self.send_json(503, {"erro": "Configure SUPABASE_PUBLISHABLE_KEY no .env do servidor."})
+            elif not SUPABASE_PUBLISHABLE_KEY.startswith("sb_publishable_"):
+                self.send_json(500, {"erro": "O painel requer uma chave publicável do Supabase."})
+            else:
+                self.send_json(200, {"url": SUPABASE_URL, "publishableKey": SUPABASE_PUBLISHABLE_KEY})
+            return
+
+        if url.path == "/api/ecopontos":
+            try:
+                consulta = (
+                    supabase.table("ecopontos")
+                    .select("id,nome,endereco,cep,latitude,longitude")
+                    .eq("ativo", True)
+                    .order("nome")
+                    .order("id")
+                )
+                if hasattr(consulta, "retry"):
+                    consulta.retry(False)
+                resultado = consulta.execute()
+                self.send_json(200, resultado.data)
+            except Exception as erro:
+                print("Erro ao buscar ecopontos:", type(erro).__name__)
+                self.send_json(503, {"erro": "Cadastro de ecopontos indisponível."})
+            return
 
         if url.path == "/api/posts":
             parametros = parse_qs(url.query)
