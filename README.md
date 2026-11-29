@@ -4,7 +4,9 @@ Site de ecopontos de Mauá baseado em [RenandosReis/ecoponto](https://github.com
 
 ## Abrir o site
 
-Use o executável Windows distribuído com o projeto ou sirva a pasta por HTTP. Para usar as rotas de contato e denúncia, rode `server.py` com as dependências Python e a configuração de servidor já usada pelo projeto. Para abrir a administração, acrescente `admin.html` ao endereço do site.
+Para abrir o mapa sem instalar ou iniciar um servidor, abra `mapa.html` diretamente no navegador com conexão à internet. O mapa e os cinco ecopontos incluídos na página ficam disponíveis; a busca por endereço depende dos serviços externos de CEP e geocodificação.
+
+Para usar o restante do site, use o executável Windows distribuído com o projeto ou sirva a pasta por HTTP. As rotas de contato e denúncia exigem `server.py`, suas dependências Python e a configuração de servidor já usada pelo projeto. Para abrir a administração, acrescente `admin.html` ao endereço do site.
 
 O acesso direto do navegador usa a chave publicável. Em um ambiente de teste, aponte `ecopontos-publico.json` para o projeto de teste, e ajuste as variáveis do servidor para o mesmo projeto se estiver usando o Python. Monte o executável novamente para incorporar essa configuração.
 

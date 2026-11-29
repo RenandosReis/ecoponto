@@ -42,6 +42,8 @@ function validarCatalogo(dados) {
 }
 
 async function carregarCatalogo() {
+    if (location.protocol === 'file:') return { pontos: null, local: true };
+
     try {
         const signal = AbortSignal.timeout(6500);
         let resposta = await fetch('api/ecopontos', { cache: 'no-store', signal });
@@ -217,10 +219,6 @@ async function iniciarMapa() {
 
     new ResizeObserver(atualizarRolagemDaLista).observe(lista);
 
-    if (location.protocol === 'file:') {
-        mostrarAviso('Abra o site por um servidor HTTP para usar o mapa interativo. Os endereços estão na lista.');
-        return;
-    }
     if (!window.L) {
         mostrarAviso('O mapa interativo está indisponível. Você pode abrir os endereços pela lista.');
         return;
@@ -233,8 +231,10 @@ async function iniciarMapa() {
     atualizarRolagemDaLista();
     const avisoCatalogo = document.getElementById('aviso-catalogo');
     if (catalogo.local || !lista.children.length) {
-        avisoCatalogo.textContent = lista.children.length
-            ? 'Exibindo o cadastro disponível neste dispositivo.'
+        avisoCatalogo.textContent = location.protocol === 'file:'
+            ? 'Usando a lista de ecopontos incluída na página.'
+            : lista.children.length
+                ? 'Exibindo o cadastro disponível neste dispositivo.'
             : 'Nenhum ecoponto ativo no cadastro disponível.';
         avisoCatalogo.hidden = false;
     }
@@ -338,7 +338,9 @@ async function iniciarMapa() {
         destacarPonto();
         mostrarTodos();
     });
-    mostrarOutrosPontosDeColeta(mapa, limites, verTodos);
+    if (location.protocol !== 'file:') {
+        mostrarOutrosPontosDeColeta(mapa, limites, verTodos);
+    }
     ultimaBuscaLink.addEventListener('click', event => abrirPontoNoMapa(event, ultimoPonto));
     carregarUltimaBusca();
 
