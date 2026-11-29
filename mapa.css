@@ -437,7 +437,7 @@
 
 .mapa-legenda span:not([hidden]) { display: inline-flex; align-items: center; gap: 6px; }
 
-.mapa-legenda span::before {
+.mapa-legenda :is(.mapa-legenda-ponto, .mapa-legenda-endereco)::before {
     width: 8px;
     height: 8px;
     border-radius: 50%;
