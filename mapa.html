@@ -10,6 +10,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Define o nome mostrado na aba do navegador. -->
     <title>EcoMovimento - Mapa de Ecopontos</title>
+    <!-- Carrega os estilos da biblioteca Leaflet. -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <!-- Relaciona um arquivo externo de estilos ao documento. -->
     <link rel="stylesheet" href="style.css">
 <!-- Fecha a área de metadados da página. -->
@@ -54,6 +56,7 @@
             <h2>Ecopontos em Mauá</h2>
             <!-- Exibe um parágrafo de texto explicativo. -->
             <p>Selecione um ponto no mapa ou na lista abaixo para descartar seus resíduos corretamente:</p>
+            <p class="aviso-localizacao-mapa">Os marcadores indicam a região aproximada de cada ecoponto.</p>
 
             <!-- Formulário: reúne os campos que recebem dados do visitante. -->
     <!-- Abre o formulário usado para coletar dados. -->
@@ -90,7 +93,7 @@
                     <!-- Insere ou abre um elemento visual da página. -->
                     <strong>Ecoponto Jardim Cerqueira Leite</strong><br>
                     <!-- Exibe o texto ou conteúdo dessa linha na página. -->
-                    R. Washingthon Luiz, 2200
+                    R. Washington Luiz, 2200
                 <!-- Insere ou abre um elemento visual da página. -->
                 </li>
                 <!-- Insere ou abre um elemento visual da página. -->
@@ -112,6 +115,7 @@
     </main>
 
     <!-- JavaScript: ativa os comportamentos desta página. -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- Carrega o arquivo JavaScript responsável pelas interações. -->
 <script src="script.js"></script>
 <!-- Fecha o conteúdo visível da página. -->

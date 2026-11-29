@@ -333,7 +333,7 @@ header .menu-links a:hover {
 /* Fecha o bloco atual de estilos CSS. */
 }
 
-/* Área reservada para o Google Maps */
+/* Área reservada para o mapa Leaflet */
 /* Abre um bloco de estilos para o elemento ou regra selecionada. */
 #mapa {
     /* Define uma propriedade visual para os elementos selecionados. */
@@ -371,30 +371,6 @@ header .menu-links a:hover {
 /* Fecha o bloco atual de estilos CSS. */
 }
 
-/* Abre um bloco de estilos para o elemento ou regra selecionada. */
-.mapa-vazio {
-    /* Define uma propriedade visual para os elementos selecionados. */
-    display: flex;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    align-items: center;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    justify-content: center;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    height: 100%;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    min-height: 500px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    text-align: center;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    padding: 30px;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    color: #dfece0;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    font-weight: bold;
-    /* Define uma propriedade visual para os elementos selecionados. */
-    background: rgba(0, 0, 0, 0.4);
-/* Fecha o bloco atual de estilos CSS. */
-}
 /* ESTRUTURA DO BLOG */
 /* Abre um bloco de estilos para o elemento ou regra selecionada. */
 .container-blog {
@@ -1752,7 +1728,9 @@ header .menu-links a:hover, header .menu-links a[aria-current="page"] { color: #
 /* Define uma propriedade visual para os elementos selecionados. */
 .lista-ecopontos h2 { color: #17683d; }
 /* Define uma propriedade visual para os elementos selecionados. */
-.status-busca-mapa { color: #687168; }
+.status-busca-mapa,
+.aviso-localizacao-mapa { color: #687168; }
+.aviso-localizacao-mapa { font-size: 13px; line-height: 1.4; }
 /* Define uma propriedade visual para os elementos selecionados. */
 .limpar-busca-mapa { border-color: #17683d; color: #17683d; }
 /* Define uma propriedade visual para os elementos selecionados. */
@@ -1761,6 +1739,20 @@ header .menu-links a:hover, header .menu-links a[aria-current="page"] { color: #
 .lista-ecopontos li:hover { background: #e8f2e9; border-color: #b9d2be; }
 /* Define uma propriedade visual para os elementos selecionados. */
 #mapa { border: 1px solid #dce5de; background: #edf1ed; }
+.marcador-agrupado {
+    display: flex;
+    width: 38px;
+    height: 38px;
+    align-items: center;
+    justify-content: center;
+    border: 3px solid white;
+    border-radius: 50%;
+    background: #17683d;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+}
 
 /* Define uma propriedade visual para os elementos selecionados. */
 .container-form { max-width: 680px; margin: 48px auto; background: white; color: #252c26; border: 1px solid #dfe6e1; box-shadow: 0 14px 38px rgba(35,55,39,.10); }
