@@ -4,7 +4,7 @@ Site de ecopontos de Mauá baseado em [RenandosReis/ecoponto](https://github.com
 
 ## Abrir o site
 
-Para abrir o mapa sem instalar ou iniciar um servidor, abra `mapa.html` diretamente no navegador com conexão à internet. O mapa e os cinco ecopontos incluídos na página ficam disponíveis; a busca por endereço depende dos serviços externos de CEP e geocodificação.
+O mapa precisa ser aberto por HTTP para carregar os blocos do OpenStreetMap; abrir `mapa.html` diretamente como arquivo (`file://`) impede o carregamento do mapa. No Windows, abra o PowerShell nesta pasta, execute `py -m http.server 8000` e acesse `http://localhost:8000/mapa.html`. Se `py` não estiver disponível, use `python -m http.server 8000`. Mantenha o terminal aberto enquanto usa o site. Os cinco ecopontos incluídos na página ficam disponíveis; a busca por endereço depende dos serviços externos de CEP e geocodificação.
 
 Para usar o restante do site, use o executável Windows distribuído com o projeto ou sirva a pasta por HTTP. As rotas de contato e denúncia exigem `server.py`, suas dependências Python e a configuração de servidor já usada pelo projeto. Para abrir a administração, acrescente `admin.html` ao endereço do site.
 

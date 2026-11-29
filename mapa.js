@@ -249,7 +249,9 @@ async function iniciarMapa() {
     });
     fundo.on('load', () => {
         const carregou = fundo.getContainer()?.querySelector('.leaflet-tile-loaded');
-        mostrarAviso(carregou ? '' : 'O fundo do mapa está indisponível. Os pontos continuam na lista e no mapa.');
+        mostrarAviso(carregou ? '' : location.protocol === 'file:'
+            ? 'Para carregar o mapa, execute py -m http.server 8000 nesta pasta e abra http://localhost:8000/mapa.html.'
+            : 'O fundo do mapa está indisponível. Os pontos continuam na lista e no mapa.');
     });
     fundo.addTo(mapa);
 
