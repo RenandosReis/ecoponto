@@ -78,17 +78,19 @@ async function iniciarAdmin() {
     estado.textContent = 'Verificando o acesso ao painel…';
     try {
         if (!window.sessionStorage.getItem(chaveSessaoEcoPonto)) {
-            voltarParaLogin();
+            voltarParaLogin('conta.html' + window.location.hash);
             return;
         }
 
         const cliente = await criarClienteAuth(chaveSessaoEcoPonto);
-        const { data: { session } } = await cliente.auth.getSession();
+        const { data: { session }, error: erroSessao } = await cliente.auth.getSession();
+        if (erroSessao?.name === 'AuthRetryableFetchError') throw erroSessao;
         if (!session) {
-            voltarParaLogin();
+            voltarParaLogin('conta.html' + window.location.hash);
             return;
         }
         const { data: { user }, error: erroUsuario } = await cliente.auth.getUser();
+        if (erroUsuario?.name === 'AuthRetryableFetchError') throw erroUsuario;
         if (erroUsuario || !user) {
             await encerrarSessaoAuth(cliente, chaveSessaoEcoPonto).catch(() => {});
             voltarParaLogin('conta.html?motivo=sessao');

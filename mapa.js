@@ -24,47 +24,53 @@ function salvarArmazenamento(chave, valor) {
 }
 
 function validarCatalogo(dados) {
+    if (!Array.isArray(dados)) throw new Error('Cadastro de ecopontos inválido.');
     const ids = new Set();
-    if (!Array.isArray(dados) || !dados.every(ponto => {
-        if (!ponto || typeof ponto.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(ponto.id) || ids.has(ponto.id)) {
-            return false;
-        }
-        ids.add(ponto.id);
-        return typeof ponto.nome === 'string' && ponto.nome.trim().length > 0 && ponto.nome.length <= 120 &&
+    const pontos = dados.filter(ponto => {
+        if (!ponto || typeof ponto.id !== 'string' || !/^[a-z0-9][a-z0-9-]{0,63}$/.test(ponto.id) || ids.has(ponto.id)) return false;
+        const valido = typeof ponto.nome === 'string' && ponto.nome.trim().length > 0 && ponto.nome.length <= 120 &&
             typeof ponto.endereco === 'string' && ponto.endereco.trim().length > 0 && ponto.endereco.length <= 240 &&
             typeof ponto.cep === 'string' && /^\d{5}-?\d{3}$/.test(ponto.cep) &&
             Number.isFinite(ponto.latitude) && Math.abs(ponto.latitude) <= 90 &&
             Number.isFinite(ponto.longitude) && Math.abs(ponto.longitude) <= 180;
-    })) {
-        throw new Error('Cadastro de ecopontos inválido.');
-    }
-    return dados;
+        if (valido) ids.add(ponto.id);
+        return valido;
+    });
+    if (dados.length && !pontos.length) throw new Error('Cadastro de ecopontos inválido.');
+    return pontos;
 }
 
 async function carregarCatalogo() {
     if (location.protocol === 'file:') return { pontos: null, local: true };
 
-    try {
-        const signal = AbortSignal.timeout(6500);
-        let resposta = await fetch('api/ecopontos', { cache: 'no-store', signal });
-        if (resposta.status === 404) {
-            const config = await lerJson('ecopontos-publico.json', signal);
-            if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publishableKey)) {
-                throw new Error('O catálogo requer uma chave publicável.');
-            }
-            const url = new URL('/rest/v1/ecopontos', config.url);
-            if (url.protocol !== 'https:') throw new Error('O catálogo requer HTTPS.');
-            url.search = new URLSearchParams({
-                select: 'id,nome,endereco,cep,latitude,longitude',
-                ativo: 'eq.true',
-                order: 'nome,id',
-            });
-            resposta = await fetch(url, { headers: { apikey: config.publishableKey }, cache: 'no-store', signal });
-        }
+    async function lerCatalogo(resposta) {
         if (!resposta.ok) throw new Error('Cadastro de ecopontos indisponível.');
         const pontos = validarCatalogo(await resposta.json());
-        salvarArmazenamento(chaveCatalogo, JSON.stringify(pontos));
-        return { pontos, local: resposta.headers.get('X-Ecoponto-Catalogo') === 'cache' };
+        const local = resposta.headers.get('X-Ecoponto-Catalogo') === 'cache';
+        if (!local) salvarArmazenamento(chaveCatalogo, JSON.stringify(pontos));
+        return { pontos, local };
+    }
+
+    try {
+        const resposta = await fetch('api/ecopontos', { cache: 'no-store', signal: AbortSignal.timeout(3500) });
+        return await lerCatalogo(resposta);
+    } catch {
+        // O site estático e o servidor indisponível usam a consulta pública direta.
+    }
+
+    try {
+        const signal = AbortSignal.timeout(4000);
+        const config = await lerJson('ecopontos-publico.json', signal);
+        if (!/^sb_publishable_[A-Za-z0-9_-]+$/.test(config.publishableKey)) throw new Error('O catálogo requer uma chave publicável.');
+        const url = new URL('/rest/v1/ecopontos', config.url);
+        if (url.protocol !== 'https:') throw new Error('O catálogo requer HTTPS.');
+        url.search = new URLSearchParams({
+            select: 'id,nome,endereco,cep,latitude,longitude',
+            ativo: 'eq.true',
+            order: 'nome,id',
+        });
+        const resposta = await fetch(url, { headers: { apikey: config.publishableKey }, cache: 'no-store', signal });
+        return await lerCatalogo(resposta);
     } catch {
         try {
             return { pontos: validarCatalogo(JSON.parse(lerArmazenamento(chaveCatalogo))), local: true };

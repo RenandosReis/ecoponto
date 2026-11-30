@@ -40,7 +40,7 @@ async function iniciarLoginAdmin() {
                 erro.textContent = erroDeLogin(error);
                 return;
             }
-            window.location.replace('admin.html');
+            window.location.replace('admin.html' + window.location.hash);
         } catch {
             erro.textContent = 'Não foi possível iniciar sua sessão. Tente novamente.';
         } finally {

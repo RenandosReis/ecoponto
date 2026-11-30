@@ -20,7 +20,7 @@ formDenuncia.addEventListener('submit', async (event) => {
   // Executa uma instrução da lógica da página.
   try {
     // Declara uma constante usada pelo script.
-    const resposta = await fetch('/api/denuncias', {
+    const resposta = await fetch('api/denuncias', {
       // Executa uma instrução da lógica da página.
       method: 'POST',
       // Executa uma instrução da lógica da página.
@@ -30,10 +30,10 @@ formDenuncia.addEventListener('submit', async (event) => {
     // Fecha o bloco de código atual.
     });
     // Declara uma constante usada pelo script.
-    const resultado = await resposta.json();
+    const resultado = await resposta.json().catch(() => ({}));
 
     // Executa o código abaixo somente quando esta condição é verdadeira.
-    if (!resposta.ok) {
+    if (!resposta.ok || !resultado.id) {
       // Executa uma instrução da lógica da página.
       throw new Error(resultado.erro || 'Não foi possível registrar a denúncia.');
     // Fecha o bloco de código atual.
@@ -46,7 +46,7 @@ formDenuncia.addEventListener('submit', async (event) => {
   // Executa uma instrução da lógica da página.
   } catch (erro) {
     // Executa uma instrução da lógica da página.
-    statusDenuncia.textContent = `${erro.message} Inicie o servidor com: python server.py`;
+    statusDenuncia.textContent = erro.message || 'Não foi possível registrar a denúncia. Tente novamente.';
   // Executa uma instrução da lógica da página.
   } finally {
     // Executa uma instrução da lógica da página.

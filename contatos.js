@@ -2,10 +2,9 @@
 const formContato = document.getElementById('form-contato');
 const dialogoContato = document.getElementById('confirmacao-contato');
 const resumoContato = document.getElementById('resumo-contato');
-const statusContato = document.getElementById('status-contato');
 const erroContato = document.getElementById('erro-contato');
 const botaoVoltar = document.getElementById('voltar-contato');
-const acoesDialogo = document.querySelector('.acoes-dialogo');
+const botaoFecharDialogo = dialogoContato.querySelector('.fechar-dialogo');
 const sucessoContato = document.getElementById('sucesso-contato');
 const conteudoRevisao = document.getElementById('conteudo-revisao');
 const botaoFecharSucesso = document.getElementById('fechar-sucesso');
@@ -39,6 +38,10 @@ botaoVoltar.addEventListener('click', () => {
     dialogoContato.close();
 });
 
+dialogoContato.addEventListener('cancel', event => {
+    if (enviandoContato) event.preventDefault();
+});
+
 botaoFecharSucesso.addEventListener('click', () => {
     dialogoContato.close();
 });
@@ -54,6 +57,8 @@ botaoConfirmar.addEventListener('click', async (event) => {
 
     enviandoContato = true;
     botaoConfirmar.disabled = true;
+    botaoVoltar.disabled = true;
+    botaoFecharDialogo.disabled = true;
     botaoConfirmar.textContent = 'Enviando...';
 
     const dados = new FormData(formContato);
@@ -63,11 +68,8 @@ botaoConfirmar.addEventListener('click', async (event) => {
     const assunto = dados.get('assunto').trim();
     const mensagem = dados.get('mensagem').trim();
 
-    botaoConfirmar.textContent = 'Enviando...';
-    botaoConfirmar.style.pointerEvents = 'none';
-
     try {
-        const resposta = await fetch('/api/contatos', {
+        const resposta = await fetch('api/contatos', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
@@ -80,9 +82,9 @@ botaoConfirmar.addEventListener('click', async (event) => {
             })
         });
 
-        const resultado = await resposta.json();
+        const resultado = await resposta.json().catch(() => ({}));
 
-        if (!resposta.ok) {
+        if (!resposta.ok || !resultado.mensagem) {
             throw new Error(resultado.erro || 'Não foi possível enviar a mensagem.');
         }
 
@@ -96,6 +98,8 @@ botaoConfirmar.addEventListener('click', async (event) => {
       } finally {
         enviandoContato = false;
         botaoConfirmar.disabled = false;
+        botaoVoltar.disabled = false;
+        botaoFecharDialogo.disabled = false;
         botaoConfirmar.textContent = 'Enviar mensagem';
     }
 });

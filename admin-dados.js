@@ -251,7 +251,11 @@ function montarCadastroAdmin(corpo, cliente, admin, secao) {
             if (count > (pagina + 1) * porPagina) paginacao.append(botaoAdmin('Próxima', () => mudarPagina(1)));
         } catch (falha) {
             if (!signal.aborted) {
-                erro.textContent = mensagemAdmin(falha);
+                const gestaoBloqueada = secao === 'admins' && ['42501', 'PGRST205'].includes(falha?.code);
+                ferramentas.hidden = gestaoBloqueada;
+                erro.textContent = gestaoBloqueada
+                    ? 'O Supabase ainda não liberou a gestão de administradores neste projeto. Peça ao responsável pelo banco para revisar as permissões da tabela administradores.'
+                    : mensagemAdmin(falha);
                 status.textContent = '';
             }
         }
@@ -348,6 +352,9 @@ function montarCadastroAdmin(corpo, cliente, admin, secao) {
         listar();
     });
     ferramentas.append(formBusca, botaoAdmin('Novo registro', () => { if (!ocupado) abrirEditor(); }));
+    if (secao === 'pontos') {
+        corpo.append(elementoAdmin('p', 'Para exibir um local no mapa público, cadastre-o na seção Ecopontos.'));
+    }
     corpo.append(ferramentas, status, erro, editor, lista, paginacao);
     listar();
     return () => {
