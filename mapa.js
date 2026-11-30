@@ -340,9 +340,6 @@ async function iniciarMapa() {
         destacarPonto();
         mostrarTodos();
     });
-    if (location.protocol !== 'file:') {
-        mostrarOutrosPontosDeColeta(mapa, limites, verTodos);
-    }
     ultimaBuscaLink.addEventListener('click', event => abrirPontoNoMapa(event, ultimoPonto));
     carregarUltimaBusca();
 
@@ -498,43 +495,3 @@ async function iniciarMapa() {
 }
 
 iniciarMapa();
-
-async function mostrarOutrosPontosDeColeta(mapa, limites, verTodos) {
-    try {
-        const dados = await consultarDadosPublicos('ponto_coleta', {
-            select: 'id,nome,endereco,latitude,longitude,tipo_coleta', order: 'nome,id',
-        });
-        const lista = document.getElementById('enderecos-pontos-coleta');
-        for (const ponto of dados) {
-            if (!ponto.nome || !Number.isFinite(ponto.latitude) || !Number.isFinite(ponto.longitude) ||
-                Math.abs(ponto.latitude) > 90 || Math.abs(ponto.longitude) > 180) continue;
-            const local = [ponto.latitude, ponto.longitude];
-            const url = new URL('https://www.openstreetmap.org/');
-            url.search = new URLSearchParams({ mlat: ponto.latitude, mlon: ponto.longitude, zoom: 17 });
-            const item = document.createElement('li');
-            const link = document.createElement('a');
-            link.href = url.href;
-            link.textContent = ponto.nome;
-            const endereco = document.createElement('span');
-            endereco.className = 'endereco-ecoponto';
-            endereco.textContent = [ponto.endereco, ponto.tipo_coleta].filter(Boolean).join(' · ');
-            item.append(link, endereco);
-            lista.append(item);
-            const marcador = L.marker(local, { title: ponto.nome, alt: ponto.nome })
-                .addTo(mapa).bindPopup(conteudoDoPonto({ ...ponto, link }));
-            limites.extend(local);
-            link.addEventListener('click', evento => {
-                if (evento.ctrlKey || evento.metaKey || evento.shiftKey || evento.altKey) return;
-                evento.preventDefault();
-                mapa.setView(local, 16, { animate: false });
-                marcador.openPopup();
-            });
-        }
-        if (lista.children.length) {
-            document.getElementById('pontos-coleta-publicos').hidden = false;
-            verTodos.hidden = false;
-        }
-    } catch {
-        // O catálogo de ecopontos é independente e já está disponível no mapa.
-    }
-}
