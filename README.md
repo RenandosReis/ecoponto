@@ -4,7 +4,7 @@ Site de ecopontos de Mauá baseado em [RenandosReis/ecoponto](https://github.com
 
 ## Abrir o site
 
-No Windows, abra `Abrir EcoPonto - Python e Supabase.exe` para iniciar o `server.py` e abrir o site e a tela de login no navegador padrão. O executável inclui o Python e as dependências. Mantenha a janela do servidor aberta. A consulta ao Supabase e o mapa-base precisam de internet.
+No Windows de 64 bits, baixe o [executável do EcoPonto](Abrir%20EcoPonto%20-%20Python%20e%20Supabase.exe) ou extraia o ZIP deste repositório e dê dois cliques em `Abrir EcoPonto - Python e Supabase.exe`. O executável inclui o Python e as dependências. Ele inicia o servidor e abre o site e a tela de login no navegador padrão. Mantenha a janela do servidor aberta. A consulta ao Supabase e o mapa-base precisam de internet.
 
 Para gerar o executável em um Windows de 64 bits com Python 3.14, execute na raiz do repositório:
 
