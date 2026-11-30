@@ -5,9 +5,9 @@ async function carregarFaqPublico() {
             select: 'pergunta,resposta,categoria', publicado: 'eq.true', order: 'ordem,id',
         });
         const itens = perguntas.map(pergunta => {
-            const item = document.createElement('div');
+            const item = document.createElement('details');
             item.className = 'item-faq';
-            const titulo = document.createElement('h3');
+            const titulo = document.createElement('summary');
             titulo.textContent = pergunta.pergunta;
             const resposta = document.createElement('p');
             resposta.textContent = pergunta.resposta;

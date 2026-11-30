@@ -342,6 +342,59 @@
 
 .pagina-mapa .fonte-ecopontos { margin: 12px 0 0; }
 
+.contato-ssu-mapa {
+    margin-top: 16px;
+    padding: 17px;
+    border: 1px solid #d8e6d9;
+    border-left: 4px solid var(--mapa-verde);
+    border-radius: 14px;
+    background: linear-gradient(145deg, #f3f8f2, #fff);
+}
+
+.contato-ssu-mapa h3 {
+    margin: 0 0 13px;
+    color: var(--mapa-verde-escuro);
+    font-size: 17px;
+}
+
+.contato-ssu-dados {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.contato-ssu-dados p {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid #e3ece2;
+    border-radius: 9px;
+    background: #fff;
+    font-size: 13px;
+    line-height: 1.45;
+}
+
+.contato-ssu-dados span {
+    color: var(--mapa-texto-secundario);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .045em;
+    text-transform: uppercase;
+}
+
+.contato-ssu-dados strong {
+    color: var(--mapa-texto);
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+    .contato-ssu-dados { grid-template-columns: minmax(0, 1fr); }
+}
+
 .pagina-mapa .mapa-painel {
     position: sticky;
     top: 12px;

@@ -650,11 +650,44 @@ header .menu-links a:hover {
 }
 
 /* Abre um bloco de estilos para o elemento ou regra selecionada. */
-.item-faq h3 {
+.item-faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     /* Define uma propriedade visual para os elementos selecionados. */
-    margin-bottom: 5px;
+    cursor: pointer;
+    list-style: none;
+    color: #17683d;
+    font-weight: 700;
     /* Define uma propriedade visual para os elementos selecionados. */
     font-size: 16px;
+    line-height: 1.4;
+}
+
+.item-faq summary::-webkit-details-marker { display: none; }
+
+.item-faq summary::after {
+    flex: 0 0 auto;
+    color: #17683d;
+    content: "+";
+    font-size: 23px;
+    font-weight: 400;
+    line-height: 1;
+}
+
+.item-faq[open] summary::after { content: "−"; }
+
+.item-faq summary:focus-visible {
+    border-radius: 4px;
+    outline: 2px solid #17683d;
+    outline-offset: 4px;
+}
+
+.item-faq p {
+    margin: 12px 0 2px;
+    color: #4d5e52;
+    line-height: 1.55;
 /* Fecha o bloco atual de estilos CSS. */
 }
 

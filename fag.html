@@ -11,7 +11,7 @@
     <!-- Define o nome mostrado na aba do navegador. -->
     <title>EcoMovimento - Contatos e FAQ</title>
     <!-- Relaciona um arquivo externo de estilos ao documento. -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 <!-- Fecha a área de metadados da página. -->
 </head>
 <!-- Abre o conteúdo visível da página e pode definir uma classe específica. -->
@@ -56,22 +56,46 @@
             <h2>Perguntas Frequentes (FAQ)</h2>
 
             <!-- Cria um agrupamento genérico de elementos. -->
-            <div class="item-faq" hidden>
-                <!-- Exibe um subtítulo dentro da seção. -->
-                <h3>O que posso levar para um Ecoponto?</h3>
-                <!-- Exibe um parágrafo de texto explicativo. -->
+            <details class="item-faq" hidden>
+                <summary>O que posso levar para um Ecoponto?</summary>
                 <p>Entulhos de construção civil (até 1m³), móveis velhos, restos de poda de árvores, recicláveis e eletrodomésticos.</p>
-            <!-- Fecha o agrupamento de elementos. -->
-            </div>
+            </details>
 
             <!-- Cria um agrupamento genérico de elementos. -->
-            <div class="item-faq" hidden>
-                <!-- Exibe um subtítulo dentro da seção. -->
-                <h3>O uso dos Ecopontos é gratuito?</h3>
-                <!-- Exibe um parágrafo de texto explicativo. -->
+            <details class="item-faq" hidden>
+                <summary>O uso dos Ecopontos é gratuito?</summary>
                 <p>Sim, todos os Ecopontos e PEVs de Mauá são de uso totalmente gratuito para os moradores da cidade.</p>
-            <!-- Fecha o agrupamento de elementos. -->
-            </div>
+            </details>
+
+            <details class="item-faq" hidden>
+                <summary>Como encontro o Ecoponto mais próximo?</summary>
+                <p>Acesse a página Mapa para consultar os pontos disponíveis e seus endereços. Confira as informações antes de sair.</p>
+            </details>
+
+            <details class="item-faq" hidden>
+                <summary>Qual é o limite para levar entulho de construção?</summary>
+                <p>A informação disponível neste site indica o recebimento de até 1 m³. Para volumes maiores, confirme as regras com os canais oficiais de Mauá antes de se deslocar.</p>
+            </details>
+
+            <details class="item-faq" hidden>
+                <summary>Como devo preparar os materiais antes de levar?</summary>
+                <p>Quando possível, separe os materiais por tipo e mantenha os recicláveis vazios e secos. Transporte tudo de forma segura e evite misturar recicláveis com entulho.</p>
+            </details>
+
+            <details class="item-faq" hidden>
+                <summary>Posso levar pilhas, lâmpadas, óleo, tintas ou solventes?</summary>
+                <p>Alguns desses resíduos podem exigir pontos de entrega específicos. Confirme se a unidade recebe o material antes de levá-lo e nunca despeje óleo ou produtos químicos no ralo, no solo ou em cursos d'água.</p>
+            </details>
+
+            <details class="item-faq" hidden>
+                <summary>Qual é o horário de funcionamento dos Ecopontos?</summary>
+                <p>Os horários não estão informados nesta página e podem mudar. Consulte os canais oficiais de Mauá antes de ir até uma unidade.</p>
+            </details>
+
+            <details class="item-faq" hidden>
+                <summary>Posso levar móveis velhos, eletrodomésticos e restos de poda?</summary>
+                <p>Esses materiais estão entre os itens informados pelo projeto como recebidos nos Ecopontos. Para outros tipos de resíduos ou dúvidas sobre uma unidade, confirme antes com os canais oficiais.</p>
+            </details>
         <!-- Fecha a seção atual do conteúdo. -->
         </section>
     <!-- Fecha a área principal de conteúdo da página. -->
